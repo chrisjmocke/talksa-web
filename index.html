@@ -158,7 +158,7 @@
       <li><strong>Allow the install.</strong> If Android says your browser isn't allowed to install apps, tap <strong>Settings</strong>, switch on <strong>Allow from this source</strong>, then press back. You can switch it off again afterwards.</li>
       <li><strong>Install.</strong> Tap <strong>Install</strong>. If Google Play Protect says it hasn't seen the app before, tap <strong>More details</strong>, then <strong>Install anyway</strong>. Then open Let's Talk and allow the microphone.</li>
     </ol>
-    <p class="guide-lead"><strong>Huawei phone?</strong> First turn off <strong>Pure mode</strong> (Settings &gt; System &amp; updates &gt; Pure mode &gt; Exit), and sign in with your email, not Google. More under Questions on this page.</p>
+    <p class="guide-lead" id="huawei-tip" hidden><strong>Huawei phone?</strong> First turn off <strong>Pure mode</strong> (Settings &gt; System &amp; updates &gt; Pure mode &gt; Exit), and sign in with your email, not Google. More under Questions on this page.</p>
     <div class="guide-safe">
       <strong>Is it safe?</strong> The file comes straight from our official GitHub releases page, and every version is signed by us. We never ask for your bank card, ID number or password to install it. If anything on your phone looks different from the steps above, stop and <a href="mailto:letstalktranslate@gmail.com">email us</a> before you continue.
     </div>
@@ -169,6 +169,19 @@
   </dialog>
   <script>
     (function () {
+      // The Huawei line in the install guide shows only on Huawei and Honor
+      // phones: their browser names the maker, Chrome only the model code
+      // (Huawei and Honor models look like "DCO-LX9").
+      (function () {
+        var tip = document.getElementById("huawei-tip");
+        var show = function () { tip.hidden = false; };
+        if (/huawei|honor|harmonyos|hmscore/i.test(navigator.userAgent)) return show();
+        if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+          navigator.userAgentData.getHighEntropyValues(["model"]).then(function (v) {
+            if (/^[A-Z]{3}-[A-Z]{1,3}\d{1,2}[A-Z]?$/.test(v.model || "")) show();
+          }).catch(function () {});
+        }
+      })();
       var guide = document.getElementById("install-guide");
       var open = document.getElementById("apk-button");
       var start = document.getElementById("apk-start");
