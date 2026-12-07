@@ -30,7 +30,7 @@
   <main>
     <article class="section policy">
       <h1>Privacy Policy</h1>
-      <p class="fine">Effective 3 December 2026</p>
+      <p class="fine">Effective 8 December 2026</p>
 
       <p>This policy explains what personal information the Let's Talk app and website collect, why, who it is shared with, and your rights under the Protection of Personal Information Act, 2013 (POPIA).</p>
 
@@ -40,7 +40,8 @@
       <h2>What we collect</h2>
       <ul>
         <li><strong>Account details.</strong> Your email address, and your name if you sign in with Google. You can also use the app as a guest without giving these.</li>
-        <li><strong>A device identifier.</strong> Your phone's Android ID, used only so that the free trial is given once per phone.</li>
+        <li><strong>A device identifier, only in the older Android app.</strong> That app sends your phone's Android ID, used only so that its free trial is given once per phone. The web app sends no device identifier.</li>
+        <li><strong>What your browser keeps.</strong> The web app keeps your sign-in, your translation history, saved phrases and settings (such as text size and microphone) in your browser, on your device. They are not sent to us, apart from what is listed here, and are removed when you clear your browser's site data.</li>
         <li><strong>A scrambled form of your internet address.</strong> When the free trial is given, a one-way code made from your connection's address is counted, so one connection can start only a few free trials a day. The address itself is not stored, and the code is deleted after 3 days.</li>
         <li><strong>Credits and payments.</strong> Your credit balance, the packs you buy, and payment references. Card details are entered on Paystack's secure page and never reach us. Paystack, a Stripe company, is certified to PCI DSS Level 1, the highest security standard of the card industry, and sends card details only in encrypted form.</li>
         <li><strong>What you translate.</strong> The text you type, speak or scan, and voice notes you upload, are sent to our server to be translated and spoken.</li>
@@ -74,7 +75,8 @@
         <li><strong>Google Translate</strong>: a backup for translation, used only when Gemini does not answer, so that you still get your translation instead of an error. It receives only the text to be translated, sent from our server, with nothing that identifies you.</li>
         <li><strong>Google Cloud Text-to-Speech</strong> and <strong>Narakeet</strong>: turning translated text into speech. They receive the text to be spoken.</li>
         <li><strong>Paystack</strong>: card payments. Paystack receives your email address and payment details.</li>
-        <li><strong>GitHub</strong>: hosts the app download. When the app opens it asks GitHub whether a newer version exists; GitHub sees your internet (IP) address, but no account details.</li>
+        <li><strong>jsDelivr</strong>: when you first scan text from a photo in the web app, your browser downloads the text reader (Tesseract.js) from jsDelivr, which sees your internet (IP) address. The photo itself is read on your device and is not sent to jsDelivr or to us; only the text found in it is translated as above.</li>
+        <li><strong>GitHub</strong>: hosted the download of the older Android app, which still asks GitHub whether a newer version exists; GitHub sees your internet (IP) address, but no account details.</li>
         <li><strong>YouTube</strong>: shows the video on our home page. We use YouTube's privacy-enhanced mode, so YouTube only sets cookies once you press play; it then sees your internet (IP) address and how you watch, under Google's own privacy policy.</li>
       </ul>
       <p>We may also disclose information if the law requires it.</p>
