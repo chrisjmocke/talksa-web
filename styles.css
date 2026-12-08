@@ -68,21 +68,22 @@ p { margin: 0 0 1em; }
 .topbar-left a:hover { color: var(--text); }
 /* Exactly in the middle, however wide the links on the right are. */
 .topbar-logo { position: absolute; left: 50%; transform: translateX(-50%); }
-.topbar-logo img { width: 185px; } /* no margin round the wording: same wording size as the old 240 px logo */
+.topbar-logo img { width: 106px; } /* as the web app draws it on a phone (105.6 x 44) */
 /* Until the official launch the site and app are a beta. */
 .beta-tag {
   position: absolute;
+  /* Top right of the logo, 10 px from it, as in the web app (same size). */
   left: calc(100% + 10px);
-  top: 6px;
-  padding: 1px 6px;
-  border-radius: 6px;
+  top: 0;
+  padding: 0 3px;
+  border-radius: 3px;
   background: var(--green);
   color: var(--green-ink);
-  font-size: 0.62rem;
+  font-size: 6px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
-  line-height: 1.4;
+  line-height: 1.3;
 }
 .topbar-nav { position: relative; z-index: 1; justify-self: end; display: flex; align-items: center; gap: 22px; font-size: 0.92rem; font-weight: 700; }
 .topbar-nav a:not(.btn) { color: var(--muted); text-decoration: none; }
@@ -228,22 +229,22 @@ details p { margin: 12px 0 0; color: var(--muted); }
 @media (min-width: 961px) {
   .topbar { min-height: 120px; }
   /* Exactly as the PC web app draws it (measured in the app at 1280 px):
-     217 px wide, 10.8 px from the top, the BETA tag 43 px to its right,
-     level with its middle, at the app's 1.3x size. */
+     217 px wide, 10.8 px from the top; the BETA tag at the app's 1.3x size. */
   .topbar-logo { left: 50vw; top: 10.8px; transform: translateX(-50%); } /* the window's middle, as in the app (which has no scrollbar) */
   .topbar-logo img { width: 217px; }
-  .beta-tag { left: calc(100% + 43px); top: 50%; transform: translateY(-50%); padding: 0 3.9px; border-radius: 3.9px; font-size: 7.8px; line-height: 1.3; letter-spacing: 0.65px; }
+  .beta-tag { padding: 0 3.9px; border-radius: 3.9px; font-size: 7.8px; letter-spacing: 0.65px; }
 }
 
 @media (max-width: 960px) {
-  .topbar-logo img { width: 131px; }
   .topbar-left a, .topbar-nav a:not(.btn) { display: none; }
 }
 
 @media (max-width: 720px) {
-  .topbar-logo img { width: 86px; }
-  /* Phones: the tag sits left of the logo, between it and the light/dark switch. */
-  .beta-tag { left: auto; right: calc(100% + 6px); top: 50%; transform: translateY(-50%); }
+  /* Phones: the logo as big as in the web app leaves no room beside it, so
+     the Open app button gets its own row under the logo. */
+  .topbar { grid-template-rows: 48px auto; }
+  .topbar-logo { top: 14px; }
+  .topbar-nav { grid-column: 1 / -1; justify-self: center; }
   .btn-large { width: auto; }
 }
 
