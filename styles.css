@@ -68,11 +68,11 @@ p { margin: 0 0 1em; }
 .topbar-left a:hover { color: var(--text); }
 /* Exactly in the middle, however wide the links on the right are. */
 .topbar-logo { position: absolute; left: 50%; transform: translateX(-50%); }
-.topbar-logo img { width: 240px; }
+.topbar-logo img { width: 185px; } /* no margin round the wording: same wording size as the old 240 px logo */
 /* Until the official launch the site and app are a beta. */
 .beta-tag {
   position: absolute;
-  left: calc(100% + 4px);
+  left: calc(100% + 10px);
   top: 6px;
   padding: 1px 6px;
   border-radius: 6px;
@@ -231,12 +231,12 @@ details p { margin: 12px 0 0; color: var(--muted); }
 }
 
 @media (max-width: 960px) {
-  .topbar-logo img { width: 170px; }
+  .topbar-logo img { width: 131px; }
   .topbar-left a, .topbar-nav a:not(.btn) { display: none; }
 }
 
 @media (max-width: 720px) {
-  .topbar-logo img { width: 112px; }
+  .topbar-logo img { width: 86px; }
   /* Phones: the tag sits left of the logo, between it and the light/dark switch. */
   .beta-tag { left: auto; right: calc(100% + 6px); top: 50%; transform: translateY(-50%); }
   .btn-large { width: auto; }
@@ -314,7 +314,7 @@ details p { margin: 12px 0 0; color: var(--muted); }
 .facts li { line-height: 1.5; }
 .facts strong { color: var(--green-bright); }
 .chips + .chips { margin-top: 12px; }
-.videos { max-width: 900px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px; align-items: end; }
+.videos { max-width: 900px; display: grid; grid-template-columns: minmax(0, 340px); justify-content: center; gap: 20px; align-items: end; }
 .video-frame-tall { aspect-ratio: 9 / 16; max-height: 70vh; margin: 0 auto; }
 @media (max-width: 640px) { .videos { grid-template-columns: 1fr; } .video-frame-tall { max-width: 300px; } }
 
