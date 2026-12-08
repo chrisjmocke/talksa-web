@@ -328,3 +328,11 @@ details p { margin: 12px 0 0; color: var(--muted); }
   z-index: 20;
   background: radial-gradient(circle 110vmin at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.25) 100%);
 }
+
+/* PC: every section's text in the middle, like the hero. */
+@media (min-width: 961px) {
+  .section, .download { text-align: center; }
+  .section-lead, .facts, .download-meta, .disclaimer p { margin-left: auto; margin-right: auto; }
+  .chips, .download-box, summary { justify-content: center; }
+  .download-box { flex-direction: column; }
+}
