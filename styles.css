@@ -317,3 +317,14 @@ details p { margin: 12px 0 0; color: var(--muted); }
 .videos { max-width: 900px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px; align-items: end; }
 .video-frame-tall { aspect-ratio: 9 / 16; max-height: 70vh; margin: 0 auto; }
 @media (max-width: 640px) { .videos { grid-template-columns: 1fr; } .video-frame-tall { max-width: 300px; } }
+
+/* Light mode: the PC web app's vignette (lib/main.dart): a circle 1.1x the
+   shorter side, clear to 45%, corners 25% darker. */
+:root[data-theme="light"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  background: radial-gradient(circle 110vmin at 50% 50%, transparent 45%, rgba(0, 0, 0, 0.25) 100%);
+}
