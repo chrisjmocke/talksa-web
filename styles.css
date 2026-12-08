@@ -84,7 +84,7 @@ p { margin: 0 0 1em; }
   text-transform: uppercase;
   line-height: 1.4;
 }
-.topbar-nav { justify-self: end; display: flex; align-items: center; gap: 22px; font-size: 0.92rem; font-weight: 700; }
+.topbar-nav { position: relative; z-index: 1; justify-self: end; display: flex; align-items: center; gap: 22px; font-size: 0.92rem; font-weight: 700; }
 .topbar-nav a:not(.btn) { color: var(--muted); text-decoration: none; }
 .topbar-nav a:not(.btn):hover { color: var(--text); }
 
