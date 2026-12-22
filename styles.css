@@ -320,7 +320,7 @@ details p { margin: 12px 0 0; color: var(--muted); }
 .facts li { line-height: 1.5; }
 .facts strong { color: var(--green-bright); }
 .chips + .chips { margin-top: 12px; }
-.videos { max-width: 900px; display: grid; grid-template-columns: minmax(0, 340px); justify-content: center; gap: 20px; align-items: end; }
+.videos { max-width: 900px; display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); justify-content: center; gap: 20px; align-items: end; }
 .video-frame-tall { aspect-ratio: 9 / 16; max-height: 70vh; margin: 0 auto; }
 @media (max-width: 640px) { .videos { grid-template-columns: 1fr; } .video-frame-tall { max-width: 300px; } }
 
