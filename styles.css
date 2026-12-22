@@ -55,6 +55,8 @@ a:hover { color: var(--link-hover); }
 
 h1, h2, h3 { font-family: var(--font); font-weight: 900; line-height: 1.15; margin: 0 0 0.6em; }
 h1 { font-size: clamp(1.9rem, 5.2vw, 3.4rem); letter-spacing: -0.03em; }
+/* PC: the headline keeps its old size (at most about 61 px). */
+@media (min-width: 901px) { h1 { font-size: clamp(1.9rem, 5.2vw, 2.6rem); } }
 h2 { font-size: clamp(1.5rem, 3.6vw, 2.2rem); letter-spacing: -0.02em; }
 h3 { font-size: 1.15rem; font-weight: 700; }
 p { margin: 0 0 1em; }
