@@ -295,6 +295,8 @@ details p { margin: 12px 0 0; color: var(--muted); }
   --chip-border: #ddd8cc;}
 :root { color-scheme: dark; }
 :root[data-theme="light"] { color-scheme: light; }
+/* Light mode: no dark shadow outline on text (owner, 23 Dec). */
+:root[data-theme="light"] body, :root[data-theme="light"] body * { text-shadow: none; }
 
 .logo-light { display: none !important; }
 :root[data-theme="light"] .logo-dark { display: none !important; }
